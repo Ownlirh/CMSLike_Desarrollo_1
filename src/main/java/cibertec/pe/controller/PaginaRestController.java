@@ -6,12 +6,15 @@ import cibertec.pe.service.IPaginaService;
 import cibertec.pe.service.IPermisoService;
 import cibertec.pe.service.IUsuarioService;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.security.Principal;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/admin/api")
@@ -55,6 +58,12 @@ public class PaginaRestController {
         } else {
             paginas.desarchivarPagina(actor, id);
         }
+    }
+
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> responderDatosInvalidos() {
+        return Map.of("mensaje", "Revisa los datos de la solicitud.");
     }
 
     public record SesionDto(String nombre, String rol, boolean puedeCrear, boolean puedeRevisar,

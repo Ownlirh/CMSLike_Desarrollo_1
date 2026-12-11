@@ -89,6 +89,15 @@ class CmsIT {
         mvc.perform(get(api + "/paginas").param("buscar", "Angular API").with(user(creador.getNombre())))
                 .andExpect(status().isOk()).andExpect(jsonPath("$[0].ruta").value("/prueba-api-angular"));
         String url = api + "/paginas/" + id + "/archivo";
+        mvc.perform(put(url).contentType("application/json").content("{\"archivada\":true}"))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(post("/admin/salir").param("_csrf", "sesion-expirada"))
+                .andExpect(redirectedUrl("/admin/ingresar"));
+        mvc.perform(put(url).with(user("manager")).with(csrf()).contentType("application/json").content("{"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.mensaje").isNotEmpty());
+        mvc.perform(put(api + "/paginas/no-valido/archivo").with(user("manager")).with(csrf())
+                .contentType("application/json").content("{\"archivada\":true}"))
+                .andExpect(status().isBadRequest());
         mvc.perform(put(url).with(user(creador.getNombre())).with(csrf()).contentType("application/json")
                 .content("{\"archivada\":true}")).andExpect(status().isForbidden());
         mvc.perform(put(url).with(user("manager")).contentType("application/json")

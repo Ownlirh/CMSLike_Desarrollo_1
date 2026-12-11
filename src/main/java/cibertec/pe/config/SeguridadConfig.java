@@ -8,12 +8,17 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.authentication.InsufficientAuthenticationException;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.AccessDeniedHandlerImpl;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -24,7 +29,17 @@ public class SeguridadConfig {
 
     @Bean
     SecurityFilterChain configurarSeguridad(HttpSecurity http, IUsuarioRepository usuarios) {
-        var api = PathPatternRequestMatcher.withDefaults().matcher("/admin/api/**");
+        var rutas = PathPatternRequestMatcher.withDefaults();
+        var api = rutas.matcher("/admin/api/**");
+        var salir = rutas.matcher("/admin/salir");
+        var denegar = new AccessDeniedHandlerImpl();
+        AuthenticationEntryPoint ingreso = (solicitud, respuesta, causa) -> {
+            if (api.matches(solicitud)) {
+                respuesta.setStatus(HttpStatus.UNAUTHORIZED.value());
+            } else {
+                respuesta.sendRedirect(solicitud.getContextPath() + "/admin/ingresar");
+            }
+        };
         http.headers(cabeceras -> cabeceras
                         .contentSecurityPolicy(politica -> politica.policyDirectives(
                                 "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
@@ -34,13 +49,17 @@ public class SeguridadConfig {
                         .requestMatchers("/admin/ingresar", "/admin/registro", "/error").permitAll()
                         .requestMatchers("/admin/**", "/admin").authenticated()
                         .anyRequest().permitAll())
-                .exceptionHandling(errores -> errores.authenticationEntryPoint((solicitud, respuesta, causa) -> {
-                    if (api.matches(solicitud)) {
-                        respuesta.setStatus(HttpStatus.UNAUTHORIZED.value());
-                    } else {
-                        respuesta.sendRedirect(solicitud.getContextPath() + "/admin/ingresar");
-                    }
-                }))
+                .exceptionHandling(errores -> errores.authenticationEntryPoint(ingreso)
+                        .accessDeniedHandler((solicitud, respuesta, causa) -> {
+                            var autenticacion = SecurityContextHolder.getContext().getAuthentication();
+                            boolean anonimo = autenticacion == null || autenticacion instanceof AnonymousAuthenticationToken;
+                            if (anonimo && (api.matches(solicitud) || salir.matches(solicitud))) {
+                                ingreso.commence(solicitud, respuesta, new InsufficientAuthenticationException(
+                                        "La sesión ha terminado.", causa));
+                                return;
+                            }
+                            denegar.handle(solicitud, respuesta, causa);
+                        }))
                 .formLogin(formulario -> formulario
                         .loginPage("/admin/ingresar")
                         .successHandler(exitoIngreso()))

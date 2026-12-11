@@ -39,7 +39,7 @@
       </form>
     </section>
 
-    @if (!cargando() && !error()) {
+    @if (!cargando() && (paginas().length || !error())) {
       <section class="tarjeta">
         <table>
           <thead>
@@ -52,8 +52,10 @@
               <td>{{ pagina.titulo }}</td>
               <td>{{ pagina.archivada ? 'Archivada' : pagina.publicadaId ? 'Publicada' : 'Sin publicar' }}</td>
               <td class="acciones-inline">
-                <a class="boton secundario" [href]="panel + '/paginas/' + pagina.id + '/editar'">Editar</a>
-                <a class="boton secundario" [href]="panel + '/paginas/' + pagina.id">Historial</a>
+                @if (!pagina.archivada) {
+                  <a class="boton secundario" [href]="panel + '/paginas/' + pagina.id + '/editar'">Editar</a>
+                  <a class="boton secundario" [href]="panel + '/paginas/' + pagina.id">Historial</a>
+                }
                 @if (sesion()?.puedeRevisar) {
                   <button type="button" class="boton secundario" [disabled]="guardando()" (click)="cambiarArchivo(pagina)">
                     {{ pagina.archivada ? 'Desarchivar' : 'Archivar' }}

@@ -45,6 +45,7 @@ describe('Panel del CMS', () => {
     http.expectOne('/admin/api/paginas?buscar=').flush([{...pagina, archivada: true}]);
     fixture.detectChanges();
     expect(vista.querySelector('tbody')?.textContent).toContain('Archivada');
+    expect(vista.querySelector('tbody a')).toBeNull();
   });
 
   it('ofrece volver al login después de un 401', () => {

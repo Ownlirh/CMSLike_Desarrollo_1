@@ -15,7 +15,7 @@
     "titulo": "Tours en Cusco",
     "plantilla": "guia",
     "bloques": [
-      {"tipo":"DESTACADA","titulo":"Machu Picchu · Foto de Alec Gamoff, CC BY 2.0 · Reescalada y recortada en pantalla","estilo":"alta","imagenes":[{"url":"/img/machu-picchu.jpg","alternativo":"Vista panorámica de la ciudadela de Machu Picchu entre montañas verdes"}]},
+      {"tipo":"DESTACADA","titulo":"Machu Picchu · Foto de Alec Gamoff, CC BY 2.0 · Reescalada y recortada en pantalla","estilo":"alta","imagenes":[{"url":"/_cms-assets/machu-picchu.jpg","alternativo":"Vista panorámica de la ciudadela de Machu Picchu entre montañas verdes"}]},
       {"tipo":"ENCABEZADO","titulo":"De la ciudad de Cusco a Machu Picchu","texto":"Compara un recorrido de medio día, una excursión al Valle Sagrado y un viaje en tren a Machu Picchu. Puedes reservarlos por separado o combinarlos en tres días.","estilo":"izquierda"},
       {"tipo":"TEXTO","titulo":"City tour por Cusco","estilo":"tour","texto":"Desde US$ 39 por persona\nMedio día · En grupo · Unas 5 horas\nVisita Qoricancha, la Catedral y cuatro sitios arqueológicos, entre ellos Sacsayhuamán.\nIncluye guía, transporte y entradas del itinerario.","url":"https://machu-picchu.tours/es/city-tour-cusco/"},
       {"tipo":"TEXTO","titulo":"Valle Sagrado","estilo":"tour","texto":"Desde US$ 69 por persona\nDía completo · En grupo · Unas 10 horas en la ruta clásica\nRuta clásica por Pisac y Ollantaytambo. La variante con Maras y Moray cuesta desde US$ 89 y dura unas 11 horas.\nIncluye guía, transporte, almuerzo buffet y entradas del itinerario.","url":"https://machu-picchu.tours/es/tour-valle-sagrado/"},

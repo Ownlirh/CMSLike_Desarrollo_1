@@ -281,6 +281,12 @@ class CmsIT {
             mvc.perform(get(ruta)).andExpect(status().isOk())
                     .andExpect(content().string(containsString("Una ruta de tres días")));
         }
+        mvc.perform(get("/cusco")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("contenido guia")))
+                .andExpect(content().string(containsString("Desde US$ 39 por persona")))
+                .andExpect(content().string(containsString("Desde US$ 69 por persona")))
+                .andExpect(content().string(containsString("Desde US$ 349 por persona")));
+        mvc.perform(get("/img/machu-picchu.jpg")).andExpect(status().isOk());
 
         Revision cusco = paginas.buscarPublicada("/cusco");
         assertEquals(3, paginas.listarPaginas(creador, null).size());

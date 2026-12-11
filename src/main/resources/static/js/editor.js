@@ -8,7 +8,7 @@ const nombres = {
 const estilos = {
     ENCABEZADO: ['izquierda', 'centro', 'derecha'],
     DESTACADA: ['baja', 'media', 'alta'],
-    TEXTO: ['parrafos', 'lista'],
+    TEXTO: ['parrafos', 'lista', 'tour'],
     BOTON: ['principal', 'secundario']
 };
 let bloques;
@@ -152,7 +152,7 @@ function mostrarBloques() {
         }
         if (estilos[bloque.tipo]) {
             const etiqueta = {ENCABEZADO: 'Alineación', DESTACADA: 'Altura', TEXTO: 'Formato', BOTON: 'Estilo'}[bloque.tipo];
-            const etiquetasTexto = {parrafos: 'Párrafos', lista: 'Lista'};
+            const etiquetasTexto = {parrafos: 'Párrafos', lista: 'Lista', tour: 'Ficha de tour'};
             campo(panel, bloque, 'estilo', etiqueta, {valores: estilos[bloque.tipo].map(valor => [valor, etiquetasTexto[valor] ?? valor])});
         }
         if (bloque.tipo === 'BOTON') campo(panel, bloque, 'url', 'Enlace', {requerido: true, maximo: 500});

@@ -3,7 +3,7 @@ package cibertec.pe.service;
 import java.util.Set;
 
 public final class RutasCms {
-    private static final Set<String> RESERVADAS = Set.of("admin", "css", "js", "error", "actuator");
+    private static final Set<String> RESERVADAS = Set.of("admin", "css", "js", "img", "error", "actuator");
 
     private RutasCms() {
     }

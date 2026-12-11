@@ -14,7 +14,7 @@ import java.util.Set;
 public class ContenidoImplement {
     private final ObjectMapper json;
     private static final TypeReference<List<Bloque>> TIPO_BLOQUES = new TypeReference<>() {};
-    private static final Set<String> PLANTILLAS = Set.of("normal", "amplia");
+    private static final Set<String> PLANTILLAS = Set.of("normal", "amplia", "guia");
 
     public ContenidoImplement(ObjectMapper json) {
         this.json = json;

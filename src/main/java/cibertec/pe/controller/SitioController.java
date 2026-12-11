@@ -48,7 +48,7 @@ public class SitioController {
         return "publica";
     }
 
-    @GetMapping("/{primero:(?!admin$|css$|js$|error$|actuator$)[a-z0-9-]+}/{*resto}")
+    @GetMapping("/{primero:(?!admin$|css$|js$|img$|error$|actuator$)[a-z0-9-]+}/{*resto}")
     public String mostrarPublicada(@PathVariable String primero, @PathVariable String resto, Model modelo,
                                  Authentication authentication) {
         modelo.addAttribute("autenticado", estaAutenticado(authentication));

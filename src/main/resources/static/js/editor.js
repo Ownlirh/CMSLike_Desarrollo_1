@@ -157,13 +157,13 @@ function mostrarBloques() {
         if (estilos[bloque.tipo]) {
             const etiqueta = {ENCABEZADO: 'Alineación', DESTACADA: 'Presentación', TEXTO: 'Formato', BOTON: 'Estilo'}[bloque.tipo];
             const etiquetas = {parrafos: 'Párrafos', lista: 'Lista', pasos: 'Pasos', tour: 'Ficha de tour',
-                portada: 'Portada', baja: 'Baja', media: 'Media', alta: 'Alta'};
+                portada: 'Portada (primer bloque)', baja: 'Baja', media: 'Media', alta: 'Alta'};
             const estilo = campo(panel, bloque, 'estilo', etiqueta, {
                 valores: estilos[bloque.tipo].map(valor => [valor, etiquetas[valor] ?? valor])
             });
             if (bloque.tipo === 'DESTACADA') {
                 const introduccion = campo(panel, bloque, 'texto', 'Texto de portada (opcional)', {multilinea: true, maximo: 4000});
-                const mostrarIntroduccion = () => { introduccion.parentElement.hidden = estilo.value !== 'portada'; };
+                const mostrarIntroduccion = () => { introduccion.parentElement.hidden = indice !== 0 || estilo.value !== 'portada'; };
                 estilo.addEventListener('change', mostrarIntroduccion);
                 mostrarIntroduccion();
             }

@@ -76,7 +76,7 @@ textarea { min-height: 5rem; resize: vertical; }
 .sitio-publico {
     --papel: #f7f7ee;
     --tinta: #182822;
-    --lima: #d5ef83;
+    --lima: color-mix(in srgb, #d5ef83 92%, var(--marca));
     --linea: #dce0d1;
     color: var(--tinta); background: var(--papel);
 }
@@ -85,7 +85,7 @@ textarea { min-height: 5rem; resize: vertical; }
     justify-content: space-between; padding-block: .85rem;
 }
 .publica .marca { font-size: 1.13rem; letter-spacing: -.035em; }
-.publica .marca span { border-bottom: 4px solid var(--lima); }
+.publica .marca span { border-bottom: 4px solid var(--marca); }
 .publica nav { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .35rem; }
 .publica nav a { font-size: .86rem; font-weight: 650; padding: .4rem .65rem; border-radius: 2rem; }
 .publica nav a:hover { background: #eaedde; text-decoration: none; }
@@ -101,7 +101,7 @@ textarea { min-height: 5rem; resize: vertical; }
 .contenido p, .contenido li { line-height: 1.65; }
 .titulo-pagina {
     padding: clamp(1.6rem, 5cqw, 4.4rem);
-    background: #e9edde linear-gradient(112deg, #e9edde 55%, #d5ef83);
+    background: #e9edde linear-gradient(112deg, #e9edde 55%, var(--lima));
     border-radius: 1.35rem;
 }
 .portada-pagina { margin: 0 0 clamp(2.2rem, 5cqw, 4.5rem); }

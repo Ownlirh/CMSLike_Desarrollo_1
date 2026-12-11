@@ -1,0 +1,104 @@
+<app-navbar></app-navbar>
+
+<main class="contenedor">
+
+  <header class="acciones">
+    <div>
+      <h1>Páginas</h1>
+      <p>Panel administrativo CMS</p>
+    </div>
+
+    <button class="boton" disabled>
+      Nueva página
+    </button>
+  </header>
+
+  <section class="tarjeta">
+    <div class="acciones-inline">
+
+      <input
+        type="text"
+        [(ngModel)]="buscar"
+        (keyup.enter)="cargarPaginas()"
+        placeholder="Buscar por ruta o título..."
+      >
+
+      <button class="boton"
+              (click)="cargarPaginas()">
+        Buscar
+      </button>
+
+      <button class="boton secundario"
+              (click)="limpiar()">
+        Limpiar
+      </button>
+
+    </div>
+  </section>
+
+  @if (cargando()) {
+  <p>Cargando páginas...</p>
+  }
+
+  @if (error()) {
+  <p>{{ error() }}</p>
+  }
+
+  <section class="tarjeta">
+
+    <table>
+      <thead>
+      <tr>
+        <th>Ruta</th>
+        <th>Título</th>
+        <th>Publicación</th>
+        <th>Acciones</th>
+      </tr>
+      </thead>
+
+      <tbody>
+
+      @for (pagina of paginas(); track pagina.id) {
+
+      <tr>
+        <td>{{ pagina.ruta }}</td>
+
+        <td>{{ pagina.titulo }}</td>
+
+        <td>
+          @if (pagina.archivada) {
+          Archivada
+          } @else if (pagina.publicadaId) {
+          Publicada
+          } @else {
+          Sin publicar
+          }
+        </td>
+
+        <td>
+          <button class="boton" disabled>
+            Editar
+          </button>
+
+          <button class="boton secundario" disabled>
+            Historial
+          </button>
+        </td>
+      </tr>
+
+      } @empty {
+
+      <tr>
+        <td colspan="4">
+          No hay páginas para mostrar.
+        </td>
+      </tr>
+
+      }
+
+      </tbody>
+    </table>
+
+  </section>
+
+</main>

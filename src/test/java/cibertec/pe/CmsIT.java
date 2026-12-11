@@ -286,10 +286,17 @@ class CmsIT {
                 .andExpect(content().string(containsString("Desde US$ 39 por persona")))
                 .andExpect(content().string(containsString("Desde US$ 69 por persona")))
                 .andExpect(content().string(containsString("Desde US$ 349 por persona")));
+        for (String ruta : List.of("/cusco/city-tour", "/cusco/valle-sagrado", "/cusco/machu-picchu")) {
+            mvc.perform(get("/cusco")).andExpect(content().string(containsString(
+                    "href=\"" + ruta + "\">Ver tarifa y detalles</a>")));
+            mvc.perform(get(ruta)).andExpect(status().isOk())
+                    .andExpect(content().string(containsString("Tarifa de demostración")))
+                    .andExpect(content().string(containsString("href=\"/cusco\">Volver a los tours de Cusco</a>")));
+        }
         mvc.perform(get("/_cms-assets/machu-picchu.jpg")).andExpect(status().isOk());
 
         Revision cusco = paginas.buscarPublicada("/cusco");
-        assertEquals(3, paginas.listarPaginas(creador, null).size());
+        assertEquals(6, paginas.listarPaginas(creador, null).size());
         permisos.cambiarEdicion(manager, creador.getId(), cusco.getPaginaId(), false);
         Revision cambio = paginas.guardarBorrador(manager, cusco.getPaginaId(), cusco.getId(),
                 "Cusco actualizado", "normal", "[]");
@@ -301,7 +308,7 @@ class CmsIT {
 
         assertEquals(eventosPrevios, eventos.count());
         assertEquals(cambio.getId(), paginas.buscarPublicada("/cusco").getId());
-        assertEquals(2, paginas.listarPaginas(creador, null).size());
+        assertEquals(5, paginas.listarPaginas(creador, null).size());
     }
 
     private Callable<Integer> aprobarAlMismoTiempo(Usuario actor, Long revision, CountDownLatch salida) {

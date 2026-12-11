@@ -57,7 +57,7 @@
                 </th:block>
                 <p th:unless="${bloque.estilo == 'lista' or bloque.estilo == 'tour'}" class="texto" th:text="${bloque.texto}"></p>
                 <a class="boton secundario" th:unless="${#strings.isEmpty(bloque.url)}" th:href="${bloque.url}"
-                   th:text="${bloque.estilo == 'tour' ? 'Ver tarifa con el operador' : 'Más información'}"></a>
+                   th:text="${bloque.estilo == 'tour' ? 'Ver tarifa y detalles' : 'Más información'}"></a>
             </div>
             <a th:case="'BOTON'" class="boton secundario" th:href="${bloque.url}" th:text="${bloque.titulo}"></a>
         </section>

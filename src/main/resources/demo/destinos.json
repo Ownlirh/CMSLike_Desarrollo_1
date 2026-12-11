@@ -16,16 +16,44 @@
     "plantilla": "guia",
     "bloques": [
       {"tipo":"DESTACADA","titulo":"Machu Picchu · Foto de Alec Gamoff, CC BY 2.0 · Reescalada y recortada en pantalla","estilo":"alta","imagenes":[{"url":"/_cms-assets/machu-picchu.jpg","alternativo":"Vista panorámica de la ciudadela de Machu Picchu entre montañas verdes"}]},
-      {"tipo":"ENCABEZADO","titulo":"De la ciudad de Cusco a Machu Picchu","texto":"Compara un recorrido de medio día, una excursión al Valle Sagrado y un viaje en tren a Machu Picchu. Puedes reservarlos por separado o combinarlos en tres días.","estilo":"izquierda"},
-      {"tipo":"TEXTO","titulo":"City tour por Cusco","estilo":"tour","texto":"Desde US$ 39 por persona\nMedio día · En grupo · Unas 5 horas\nVisita Qoricancha, la Catedral y cuatro sitios arqueológicos, entre ellos Sacsayhuamán.\nIncluye guía, transporte y entradas del itinerario.","url":"https://machu-picchu.tours/es/city-tour-cusco/"},
-      {"tipo":"TEXTO","titulo":"Valle Sagrado","estilo":"tour","texto":"Desde US$ 69 por persona\nDía completo · En grupo · Unas 10 horas en la ruta clásica\nRuta clásica por Pisac y Ollantaytambo. La variante con Maras y Moray cuesta desde US$ 89 y dura unas 11 horas.\nIncluye guía, transporte, almuerzo buffet y entradas del itinerario.","url":"https://machu-picchu.tours/es/tour-valle-sagrado/"},
-      {"tipo":"TEXTO","titulo":"Machu Picchu en tren","estilo":"tour","texto":"Desde US$ 349 por persona\n14 a 16 horas · Privado · Tarifa para 2 viajeros\nIncluye tren, bus, traslados, guía y entrada. Lleva presupuesto para el almuerzo.\nConfirma el circuito y el horario antes de pagar.","url":"https://machu-picchu.tours/es/full-day-machu-picchu/"},
-      {"tipo":"TEXTO","titulo":"Una ruta de tres días","estilo":"lista","texto":"Día 1 · Deja la mañana libre después de llegar. Si te sientes bien, haz el city tour por la tarde o pasea por la Plaza de Armas y San Blas.\nDía 2 · Recorre el Valle Sagrado. Si prefieres dormir en Ollantaytambo, coordina dónde termina el tour y confirma si el servicio del día siguiente puede empezar allí.\nDía 3 · Visita Machu Picchu. Reserva primero la entrada con circuito y horario o pide al operador que la confirme; coordina el tren y el bus a partir de esa hora."},
-      {"tipo":"TEXTO","titulo":"Antes de reservar","estilo":"parrafos","texto":"Precios de referencia publicados por Traveleez Peru, consultados el 11 de diciembre de 2026. Las tres tarifas suman desde US$ 457 por persona al contratar los tours por separado en las modalidades indicadas. Alojamiento, vuelos y comidas no indicadas se presupuestan aparte. Confirma el total y las condiciones con el operador para tus fechas.\n\nSi viajas por tu cuenta, revisa por separado el Boleto Turístico del Cusco para los sitios del valle y la entrada oficial a Machu Picchu.","url":"https://cosituc.gob.pe/preguntas-frecuentes/"},
-      {"tipo":"BOTON","titulo":"Consultar la entrada oficial a Machu Picchu","url":"https://tuboleto.cultura.pe/","estilo":"principal"},
-      {"tipo":"TEXTO","titulo":"Crédito de la fotografía","estilo":"parrafos","texto":"Vista panorámica de Machu Picchu, Alec Gamoff. Imagen reescalada y recortada en pantalla.","url":"https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Machu_Picchu.jpg"},
-      {"tipo":"BOTON","titulo":"Licencia CC BY 2.0 de la fotografía","url":"https://creativecommons.org/licenses/by/2.0/","estilo":"secundario"},
+      {"tipo":"ENCABEZADO","titulo":"De la ciudad de Cusco a Machu Picchu","texto":"Compara un recorrido de medio día, una excursión al Valle Sagrado y un viaje en tren a Machu Picchu. Consulta cada tarifa por separado o combina los recorridos en tres días.","estilo":"izquierda"},
+      {"tipo":"TEXTO","titulo":"City tour por Cusco","estilo":"tour","texto":"Desde US$ 39 por persona\nMedio día · En grupo · Unas 5 horas\nVisita Qoricancha, la Catedral y cuatro sitios arqueológicos, entre ellos Sacsayhuamán.\nIncluye guía, transporte y entradas del itinerario.","url":"/cusco/city-tour"},
+      {"tipo":"TEXTO","titulo":"Valle Sagrado","estilo":"tour","texto":"Desde US$ 69 por persona\nDía completo · En grupo · Unas 10 horas en la ruta clásica\nRuta clásica por Pisac y Ollantaytambo. La variante con Maras y Moray cuesta desde US$ 89 y dura unas 11 horas.\nIncluye guía, transporte, almuerzo buffet y entradas del itinerario.","url":"/cusco/valle-sagrado"},
+      {"tipo":"TEXTO","titulo":"Machu Picchu en tren","estilo":"tour","texto":"Desde US$ 349 por persona\n14 a 16 horas · Privado · Tarifa para 2 viajeros\nIncluye tren, bus, traslados, guía y entrada. Lleva presupuesto para el almuerzo.\nEl circuito y el horario se coordinan con la entrada.","url":"/cusco/machu-picchu"},
+      {"tipo":"TEXTO","titulo":"Una ruta de tres días","estilo":"lista","texto":"Día 1 · Deja la mañana libre después de llegar. Si te sientes bien, haz el city tour por la tarde o pasea por la Plaza de Armas y San Blas.\nDía 2 · Recorre el Valle Sagrado. Si prefieres dormir en Ollantaytambo, coordina dónde termina el tour y confirma si el servicio del día siguiente puede empezar allí.\nDía 3 · Visita Machu Picchu. Elige primero el circuito y horario de entrada, y organiza el tren y el bus a partir de esa hora."},
+      {"tipo":"TEXTO","titulo":"Presupuesto de ejemplo","estilo":"parrafos","texto":"Los tres recorridos suman desde US$ 457 por persona con la ruta clásica del Valle Sagrado. El presupuesto excluye alojamiento, vuelos y comidas no indicadas. Las tarifas son de demostración."},
+      {"tipo":"TEXTO","titulo":"Crédito de la fotografía","estilo":"parrafos","texto":"Panoramic view of Machu Picchu, Alec Gamoff. Imagen reescalada y recortada en pantalla. Licencia CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)."},
       {"tipo":"BOTON","titulo":"Ver todos los destinos","url":"/home","estilo":"secundario"}
+    ]
+  },
+  {
+    "ruta": "/cusco/city-tour",
+    "titulo": "City tour por Cusco",
+    "bloques": [
+      {"tipo":"TEXTO","titulo":"Tarifa de demostración","estilo":"tour","texto":"Desde US$ 39 por persona\nSalida grupal de medio día · Unas 5 horas"},
+      {"tipo":"TEXTO","titulo":"Itinerario","estilo":"lista","texto":"Empieza en Qoricancha y la Catedral de Cusco.\nContinúa por Sacsayhuamán, Q’enqo, Puka Pukara y Tambomachay."},
+      {"tipo":"TEXTO","titulo":"Qué incluye","estilo":"parrafos","texto":"Guía, transporte y entradas del recorrido. Las comidas y propinas quedan fuera de la tarifa."},
+      {"tipo":"BOTON","titulo":"Volver a los tours de Cusco","url":"/cusco","estilo":"secundario"}
+    ]
+  },
+  {
+    "ruta": "/cusco/valle-sagrado",
+    "titulo": "Valle Sagrado",
+    "bloques": [
+      {"tipo":"TEXTO","titulo":"Tarifa de demostración","estilo":"tour","texto":"Desde US$ 69 por persona\nRuta clásica en grupo · Unas 10 horas\nVariante con Maras y Moray desde US$ 89 por persona · Unas 11 horas"},
+      {"tipo":"TEXTO","titulo":"Itinerarios","estilo":"lista","texto":"Ruta clásica · Andenes y mercado de Pisac, almuerzo en Urubamba y fortaleza de Ollantaytambo.\nVariante · Andenes circulares de Moray, salineras de Maras y fortaleza de Ollantaytambo."},
+      {"tipo":"TEXTO","titulo":"Qué incluye","estilo":"parrafos","texto":"Guía, transporte, almuerzo buffet y entradas del itinerario. Las bebidas y propinas quedan fuera de la tarifa."},
+      {"tipo":"BOTON","titulo":"Volver a los tours de Cusco","url":"/cusco","estilo":"secundario"}
+    ]
+  },
+  {
+    "ruta": "/cusco/machu-picchu",
+    "titulo": "Machu Picchu en tren",
+    "bloques": [
+      {"tipo":"TEXTO","titulo":"Tarifa de demostración","estilo":"tour","texto":"Desde US$ 349 por persona\nServicio privado para dos viajeros · 14 a 16 horas"},
+      {"tipo":"TEXTO","titulo":"Itinerario","estilo":"lista","texto":"Traslado desde Cusco a la estación y tren hacia Aguas Calientes.\nBus a Machu Picchu y visita guiada por el circuito elegido.\nRegreso a Cusco en la tarde o noche."},
+      {"tipo":"TEXTO","titulo":"Qué incluye","estilo":"parrafos","texto":"Traslados, tren, bus, guía y entrada a la ciudadela. El almuerzo queda fuera de la tarifa."},
+      {"tipo":"BOTON","titulo":"Volver a los tours de Cusco","url":"/cusco","estilo":"secundario"}
     ]
   },
   {

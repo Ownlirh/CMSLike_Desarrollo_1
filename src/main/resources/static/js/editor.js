@@ -7,8 +7,8 @@ const nombres = {
 };
 const estilos = {
     ENCABEZADO: ['izquierda', 'centro', 'derecha'],
-    DESTACADA: ['baja', 'media', 'alta'],
-    TEXTO: ['parrafos', 'lista', 'tour'],
+    DESTACADA: ['baja', 'media', 'alta', 'portada'],
+    TEXTO: ['parrafos', 'lista', 'pasos', 'tour'],
     BOTON: ['principal', 'secundario']
 };
 let bloques;
@@ -99,7 +99,10 @@ function mostrarImagenes(panel, bloque) {
         tarjeta.append(elemento('legend', 'Imagen ' + (indice + 1)));
         const url = campo(tarjeta, datos, 'url', 'URL de la imagen', {requerido: true, maximo: 500});
         campo(tarjeta, datos, 'alternativo', 'Texto alternativo', {requerido: true});
-        if (bloque.tipo === 'FILA_IMAGENES') campo(tarjeta, datos, 'enlace', 'Enlace', {maximo: 500});
+        if (bloque.tipo === 'FILA_IMAGENES') {
+            campo(tarjeta, datos, 'titulo', 'Título de la tarjeta (opcional)');
+            campo(tarjeta, datos, 'enlace', 'Enlace', {maximo: 500});
+        }
         const imagen = elemento('img');
         imagen.alt = '';
         imagen.referrerPolicy = 'no-referrer';
@@ -139,7 +142,8 @@ function mostrarBloques() {
         panel.append(cabecera);
 
         if (bloque.tipo === 'ENCABEZADO' || bloque.tipo === 'BOTON' || bloque.tipo === 'DESTACADA') {
-            campo(panel, bloque, 'titulo', bloque.tipo === 'BOTON' ? 'Texto del botón' : 'Título',
+            const etiqueta = {BOTON: 'Texto del botón', DESTACADA: 'Pie de foto (opcional)', ENCABEZADO: 'Título'};
+            campo(panel, bloque, 'titulo', etiqueta[bloque.tipo],
                 {requerido: bloque.tipo !== 'DESTACADA'});
         }
         if (bloque.tipo === 'TEXTO') {
@@ -147,13 +151,22 @@ function mostrarBloques() {
             campo(panel, bloque, 'url', 'Enlace opcional', {maximo: 500});
         }
         if (bloque.tipo === 'TEXTO' || bloque.tipo === 'ENCABEZADO') {
-            campo(panel, bloque, 'texto', bloque.tipo === 'TEXTO' ? 'Contenido (un elemento por línea si eliges Lista)' : 'Subtítulo',
+            campo(panel, bloque, 'texto', bloque.tipo === 'TEXTO' ? 'Contenido (un elemento por línea en Lista o Pasos)' : 'Subtítulo',
                 {requerido: bloque.tipo === 'TEXTO', multilinea: true, maximo: 4000});
         }
         if (estilos[bloque.tipo]) {
-            const etiqueta = {ENCABEZADO: 'Alineación', DESTACADA: 'Altura', TEXTO: 'Formato', BOTON: 'Estilo'}[bloque.tipo];
-            const etiquetasTexto = {parrafos: 'Párrafos', lista: 'Lista', tour: 'Ficha de tour'};
-            campo(panel, bloque, 'estilo', etiqueta, {valores: estilos[bloque.tipo].map(valor => [valor, etiquetasTexto[valor] ?? valor])});
+            const etiqueta = {ENCABEZADO: 'Alineación', DESTACADA: 'Presentación', TEXTO: 'Formato', BOTON: 'Estilo'}[bloque.tipo];
+            const etiquetas = {parrafos: 'Párrafos', lista: 'Lista', pasos: 'Pasos', tour: 'Ficha de tour',
+                portada: 'Portada', baja: 'Baja', media: 'Media', alta: 'Alta'};
+            const estilo = campo(panel, bloque, 'estilo', etiqueta, {
+                valores: estilos[bloque.tipo].map(valor => [valor, etiquetas[valor] ?? valor])
+            });
+            if (bloque.tipo === 'DESTACADA') {
+                const introduccion = campo(panel, bloque, 'texto', 'Texto de portada (opcional)', {multilinea: true, maximo: 4000});
+                const mostrarIntroduccion = () => { introduccion.parentElement.hidden = estilo.value !== 'portada'; };
+                estilo.addEventListener('change', mostrarIntroduccion);
+                mostrarIntroduccion();
+            }
         }
         if (bloque.tipo === 'BOTON') campo(panel, bloque, 'url', 'Enlace', {requerido: true, maximo: 500});
         if (bloque.tipo === 'DESTACADA' || bloque.tipo === 'FILA_IMAGENES') mostrarImagenes(panel, bloque);

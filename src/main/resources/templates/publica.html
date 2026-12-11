@@ -7,11 +7,14 @@
     <link rel="stylesheet" th:href="@{/css/cms.css}">
     <script th:if="${preview}" th:src="@{/js/preview.js}" defer></script>
 </head>
-<body th:style="|--marca: ${sitio.color}|">
+<body class="sitio-publico" th:style="|--marca: ${sitio.color}|">
 <header class="barra publica">
     <a class="marca" th:href="@{/}"><img th:if="${sitio.logo}" th:src="${sitio.logo}" alt="" referrerpolicy="no-referrer">
         <span th:text="${sitio.nombre}"></span></a>
-    <a th:each="enlace : ${navegacion}" th:href="${enlace.ruta}" th:text="${enlace.titulo}"></a>
+    <nav aria-label="Páginas">
+        <a th:each="enlace : ${navegacion}" th:unless="${enlace.ruta == '/home'}"
+           th:href="${enlace.ruta}" th:text="${enlace.titulo}"></a>
+    </nav>
 </header>
 <div class="preview-bar" th:if="${preview}">
     <span>Vista previa de la revisión <strong th:text="${revision.id}"></strong></span>
@@ -28,9 +31,21 @@
     </form>
 </section>
 <main class="contenido" th:classappend="${revision != null ? revision.plantilla : ''}">
-    <th:block th:if="${revision != null}">
-        <h1 th:text="${revision.titulo}"></h1>
-        <section th:each="bloque : ${bloques}" class="bloque" th:switch="${bloque.tipo.name()}"
+    <th:block th:if="${revision != null}"
+              th:with="portada=${!#lists.isEmpty(bloques) and bloques[0].tipo.name() == 'DESTACADA' and bloques[0].estilo == 'portada' ? bloques[0] : null}">
+        <header th:unless="${portada}" class="titulo-pagina"><h1 th:text="${revision.titulo}"></h1></header>
+        <figure th:if="${portada}" class="portada-pagina">
+            <div class="imagen-portada">
+                <img th:src="${portada.imagenes[0].url}" th:alt="${portada.imagenes[0].alternativo}" referrerpolicy="no-referrer" fetchpriority="high">
+                <div class="texto-portada">
+                    <h1 th:text="${revision.titulo}"></h1>
+                    <p th:unless="${#strings.isEmpty(portada.texto)}" th:text="${portada.texto}"></p>
+                </div>
+            </div>
+            <figcaption th:unless="${#strings.isEmpty(portada.titulo)}" th:text="${portada.titulo}"></figcaption>
+        </figure>
+        <section th:each="bloque, estadoBloque : ${bloques}" th:unless="${estadoBloque.first and portada != null}"
+                 class="bloque" th:switch="${bloque.tipo.name()}"
                  th:classappend="${bloque.tipo.name() == 'TEXTO' and bloque.estilo == 'tour'} ? 'ficha-tour'">
             <div th:case="'ENCABEZADO'" th:classappend="${bloque.estilo}">
                 <h2 th:text="${bloque.titulo}"></h2><p th:if="${bloque.texto}" th:text="${bloque.texto}"></p>
@@ -40,26 +55,35 @@
                 <figcaption th:if="${bloque.titulo}" th:text="${bloque.titulo}"></figcaption>
             </figure>
             <div th:case="'FILA_IMAGENES'" class="galeria" th:classappend="|columnas-${#lists.size(bloque.imagenes)}|">
-                <div th:each="imagen : ${bloque.imagenes}">
-                    <a th:if="${not #strings.isEmpty(imagen.enlace)}" th:href="${imagen.enlace}">
-                        <img th:src="${imagen.url}" th:alt="${imagen.alternativo}" referrerpolicy="no-referrer"></a>
-                    <img th:if="${#strings.isEmpty(imagen.enlace)}" th:src="${imagen.url}" th:alt="${imagen.alternativo}" referrerpolicy="no-referrer">
-                </div>
+                <figure th:each="imagen : ${bloque.imagenes}" th:classappend="${#strings.isEmpty(imagen.titulo)} ? '' : 'tarjeta-imagen'">
+                    <a th:if="${#strings.isEmpty(imagen.titulo) and !#strings.isEmpty(imagen.enlace)}" th:href="${imagen.enlace}">
+                        <img th:src="${imagen.url}" th:alt="${imagen.alternativo}" loading="lazy" referrerpolicy="no-referrer"></a>
+                    <img th:if="${!#strings.isEmpty(imagen.titulo) or #strings.isEmpty(imagen.enlace)}"
+                         th:src="${imagen.url}" th:alt="${imagen.alternativo}" loading="lazy" referrerpolicy="no-referrer">
+                    <figcaption th:unless="${#strings.isEmpty(imagen.titulo)}">
+                        <span th:if="${#strings.isEmpty(imagen.enlace)}" th:text="${imagen.titulo}"></span>
+                        <a th:unless="${#strings.isEmpty(imagen.enlace)}" th:href="${imagen.enlace}" th:text="${imagen.titulo}"></a>
+                    </figcaption>
+                </figure>
             </div>
             <div th:case="'TEXTO'">
                 <h2 th:unless="${#strings.isEmpty(bloque.titulo)}" th:text="${bloque.titulo}"></h2>
                 <ul th:if="${bloque.estilo == 'lista'}">
                     <li th:each="elemento : ${bloque.elementosLista()}" th:text="${elemento}"></li>
                 </ul>
+                <ol th:if="${bloque.estilo == 'pasos'}" class="pasos" role="list">
+                    <li th:each="paso : ${bloque.elementosLista()}" th:text="${paso}"></li>
+                </ol>
                 <th:block th:if="${bloque.estilo == 'tour'}">
                     <p th:each="linea, estado : ${bloque.elementosLista()}" th:classappend="${estado.first} ? 'precio-tour'"
                        th:text="${linea}"></p>
                 </th:block>
-                <p th:unless="${bloque.estilo == 'lista' or bloque.estilo == 'tour'}" class="texto" th:text="${bloque.texto}"></p>
+                <p th:unless="${bloque.estilo == 'lista' or bloque.estilo == 'pasos' or bloque.estilo == 'tour'}" class="texto" th:text="${bloque.texto}"></p>
                 <a class="boton secundario" th:unless="${#strings.isEmpty(bloque.url)}" th:href="${bloque.url}"
                    th:text="${bloque.estilo == 'tour' ? 'Ver tarifa y detalles' : 'Más información'}"></a>
             </div>
-            <a th:case="'BOTON'" class="boton secundario" th:href="${bloque.url}" th:text="${bloque.titulo}"></a>
+            <a th:case="'BOTON'" class="boton" th:classappend="${bloque.estilo == 'principal'} ? 'principal' : 'secundario'"
+               th:href="${bloque.url}" th:text="${bloque.titulo}"></a>
         </section>
     </th:block>
     <section th:if="${revision == null}">

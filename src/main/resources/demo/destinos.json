@@ -2,12 +2,12 @@
   {
     "ruta": "/home",
     "titulo": "Rutas del Perú",
+    "plantilla": "amplia",
     "bloques": [
-      {"tipo":"ENCABEZADO","titulo":"Elige tu próxima ruta","texto":"Explora tres destinos con recorridos que combinan cultura, gastronomía y naturaleza.","estilo":"centro"},
-      {"tipo":"TEXTO","titulo":"Destinos de la agencia","estilo":"lista","texto":"Cusco · Centro histórico y Valle Sagrado\nArequipa · Calles de sillar y valle del Colca\nTarapoto · Cataratas y Laguna Azul"},
-      {"tipo":"BOTON","titulo":"Explorar Cusco","url":"/cusco","estilo":"principal"},
-      {"tipo":"BOTON","titulo":"Explorar Arequipa","url":"/arequipa","estilo":"secundario"},
-      {"tipo":"BOTON","titulo":"Explorar Tarapoto","url":"/tarapoto","estilo":"secundario"}
+      {"tipo":"DESTACADA","titulo":"Machu Picchu · Alec Gamoff · CC BY 2.0 · Imagen reescalada y recortada en pantalla","texto":"Guías para recorrer Cusco, Arequipa y Tarapoto. Elige una ciudad y arma tu ruta a tu ritmo.","estilo":"portada","imagenes":[{"url":"/_cms-assets/machu-picchu.jpg","alternativo":"Vista panorámica de Machu Picchu entre las montañas"}]},
+      {"tipo":"ENCABEZADO","titulo":"Elige tu próxima ruta","texto":"Tres destinos para viajar entre la ciudad, los Andes y la selva.","estilo":"izquierda"},
+      {"tipo":"FILA_IMAGENES","imagenes":[{"url":"/_cms-assets/machu-picchu.jpg","alternativo":"Vista panorámica de Machu Picchu entre las montañas","titulo":"Explorar Cusco","enlace":"/cusco"},{"url":"/_cms-assets/colca.webp","alternativo":"Laderas del cañón del Colca, Arequipa","titulo":"Explorar Arequipa","enlace":"/arequipa"},{"url":"/_cms-assets/ahuashiyacu.webp","alternativo":"Catarata de Ahuashiyacu entre la vegetación de San Martín","titulo":"Explorar Tarapoto","enlace":"/tarapoto"}]},
+      {"tipo":"TEXTO","titulo":"Créditos de las fotografías","estilo":"parrafos","texto":"Machu Picchu, Alec Gamoff (CC BY 2.0: https://creativecommons.org/licenses/by/2.0/).\nCañón del Colca, Charles Gadbois (CC BY 3.0: https://creativecommons.org/licenses/by/3.0/).\nCatarata de Ahuashiyacu, EdsonFuentesMera (CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/).\nLas imágenes se reescalaron y se recortan en pantalla."}
     ]
   },
   {
@@ -15,12 +15,12 @@
     "titulo": "Tours en Cusco",
     "plantilla": "guia",
     "bloques": [
-      {"tipo":"DESTACADA","titulo":"Machu Picchu · Foto de Alec Gamoff, CC BY 2.0 · Reescalada y recortada en pantalla","estilo":"alta","imagenes":[{"url":"/_cms-assets/machu-picchu.jpg","alternativo":"Vista panorámica de la ciudadela de Machu Picchu entre montañas verdes"}]},
+      {"tipo":"DESTACADA","titulo":"Machu Picchu · Alec Gamoff · CC BY 2.0 · Imagen reescalada y recortada en pantalla","texto":"Tres recorridos para conocer la ciudad, el Valle Sagrado y Machu Picchu.","estilo":"portada","imagenes":[{"url":"/_cms-assets/machu-picchu.jpg","alternativo":"Vista panorámica de Machu Picchu entre las montañas"}]},
       {"tipo":"ENCABEZADO","titulo":"De la ciudad de Cusco a Machu Picchu","texto":"Compara un recorrido de medio día, una excursión al Valle Sagrado y un viaje en tren a Machu Picchu. Consulta cada tarifa por separado o combina los recorridos en tres días.","estilo":"izquierda"},
       {"tipo":"TEXTO","titulo":"City tour por Cusco","estilo":"tour","texto":"Desde US$ 39 por persona\nMedio día · En grupo · Unas 5 horas\nVisita Qoricancha, la Catedral y cuatro sitios arqueológicos, entre ellos Sacsayhuamán.\nIncluye guía, transporte y entradas del itinerario.","url":"/cusco/city-tour"},
       {"tipo":"TEXTO","titulo":"Valle Sagrado","estilo":"tour","texto":"Desde US$ 69 por persona\nDía completo · En grupo · Unas 10 horas en la ruta clásica\nRuta clásica por Pisac y Ollantaytambo. La variante con Maras y Moray cuesta desde US$ 89 y dura unas 11 horas.\nIncluye guía, transporte, almuerzo buffet y entradas del itinerario.","url":"/cusco/valle-sagrado"},
       {"tipo":"TEXTO","titulo":"Machu Picchu en tren","estilo":"tour","texto":"Desde US$ 349 por persona\n14 a 16 horas · Privado · Tarifa para 2 viajeros\nIncluye tren, bus, traslados, guía y entrada. Lleva presupuesto para el almuerzo.\nEl circuito y el horario se coordinan con la entrada.","url":"/cusco/machu-picchu"},
-      {"tipo":"TEXTO","titulo":"Una ruta de tres días","estilo":"lista","texto":"Día 1 · Deja la mañana libre después de llegar. Si te sientes bien, haz el city tour por la tarde o pasea por la Plaza de Armas y San Blas.\nDía 2 · Recorre el Valle Sagrado. Si prefieres dormir en Ollantaytambo, coordina dónde termina el tour y confirma si el servicio del día siguiente puede empezar allí.\nDía 3 · Visita Machu Picchu. Elige primero el circuito y horario de entrada, y organiza el tren y el bus a partir de esa hora."},
+      {"tipo":"TEXTO","titulo":"Una ruta de tres días","estilo":"pasos","texto":"Deja la mañana libre después de llegar. Si te sientes bien, haz el city tour por la tarde o pasea por la Plaza de Armas y San Blas.\nRecorre el Valle Sagrado. Si prefieres dormir en Ollantaytambo, coordina dónde termina el tour y confirma si el servicio del día siguiente puede empezar allí.\nVisita Machu Picchu. Elige primero el circuito y horario de entrada, y organiza el tren y el bus a partir de esa hora."},
       {"tipo":"TEXTO","titulo":"Presupuesto de ejemplo","estilo":"parrafos","texto":"Los tres recorridos suman desde US$ 457 por persona con la ruta clásica del Valle Sagrado. El presupuesto excluye alojamiento, vuelos y comidas no indicadas. Las tarifas son de demostración."},
       {"tipo":"TEXTO","titulo":"Crédito de la fotografía","estilo":"parrafos","texto":"Panoramic view of Machu Picchu, Alec Gamoff. Imagen reescalada y recortada en pantalla. Licencia CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)."},
       {"tipo":"BOTON","titulo":"Ver todos los destinos","url":"/home","estilo":"secundario"}
@@ -29,9 +29,10 @@
   {
     "ruta": "/cusco/city-tour",
     "titulo": "City tour por Cusco",
+    "plantilla": "itinerario",
     "bloques": [
       {"tipo":"TEXTO","titulo":"Tarifa de demostración","estilo":"tour","texto":"Desde US$ 39 por persona\nSalida grupal de medio día · Unas 5 horas"},
-      {"tipo":"TEXTO","titulo":"Itinerario","estilo":"lista","texto":"Empieza en Qoricancha y la Catedral de Cusco.\nContinúa por Sacsayhuamán, Q’enqo, Puka Pukara y Tambomachay."},
+      {"tipo":"TEXTO","titulo":"Itinerario","estilo":"pasos","texto":"Empieza en Qoricancha y la Catedral de Cusco.\nContinúa por Sacsayhuamán, Q’enqo, Puka Pukara y Tambomachay."},
       {"tipo":"TEXTO","titulo":"Qué incluye","estilo":"parrafos","texto":"Guía, transporte y entradas del recorrido. Las comidas y propinas quedan fuera de la tarifa."},
       {"tipo":"BOTON","titulo":"Volver a los tours de Cusco","url":"/cusco","estilo":"secundario"}
     ]
@@ -39,9 +40,10 @@
   {
     "ruta": "/cusco/valle-sagrado",
     "titulo": "Valle Sagrado",
+    "plantilla": "itinerario",
     "bloques": [
       {"tipo":"TEXTO","titulo":"Tarifa de demostración","estilo":"tour","texto":"Desde US$ 69 por persona\nRuta clásica en grupo · Unas 10 horas\nVariante con Maras y Moray desde US$ 89 por persona · Unas 11 horas"},
-      {"tipo":"TEXTO","titulo":"Itinerarios","estilo":"lista","texto":"Ruta clásica · Andenes y mercado de Pisac, almuerzo en Urubamba y fortaleza de Ollantaytambo.\nVariante · Andenes circulares de Moray, salineras de Maras y fortaleza de Ollantaytambo."},
+      {"tipo":"TEXTO","titulo":"Itinerarios","estilo":"pasos","texto":"Ruta clásica · Andenes y mercado de Pisac, almuerzo en Urubamba y fortaleza de Ollantaytambo.\nVariante · Andenes circulares de Moray, salineras de Maras y fortaleza de Ollantaytambo."},
       {"tipo":"TEXTO","titulo":"Qué incluye","estilo":"parrafos","texto":"Guía, transporte, almuerzo buffet y entradas del itinerario. Las bebidas y propinas quedan fuera de la tarifa."},
       {"tipo":"BOTON","titulo":"Volver a los tours de Cusco","url":"/cusco","estilo":"secundario"}
     ]
@@ -49,9 +51,10 @@
   {
     "ruta": "/cusco/machu-picchu",
     "titulo": "Machu Picchu en tren",
+    "plantilla": "itinerario",
     "bloques": [
       {"tipo":"TEXTO","titulo":"Tarifa de demostración","estilo":"tour","texto":"Desde US$ 349 por persona\nServicio privado para dos viajeros · 14 a 16 horas"},
-      {"tipo":"TEXTO","titulo":"Itinerario","estilo":"lista","texto":"Traslado desde Cusco a la estación y tren hacia Aguas Calientes.\nBus a Machu Picchu y visita guiada por el circuito elegido.\nRegreso a Cusco en la tarde o noche."},
+      {"tipo":"TEXTO","titulo":"Itinerario","estilo":"pasos","texto":"Traslado desde Cusco a la estación y tren hacia Aguas Calientes.\nBus a Machu Picchu y visita guiada por el circuito elegido.\nRegreso a Cusco en la tarde o noche."},
       {"tipo":"TEXTO","titulo":"Qué incluye","estilo":"parrafos","texto":"Traslados, tren, bus, guía y entrada a la ciudadela. El almuerzo queda fuera de la tarifa."},
       {"tipo":"BOTON","titulo":"Volver a los tours de Cusco","url":"/cusco","estilo":"secundario"}
     ]
@@ -59,18 +62,24 @@
   {
     "ruta": "/arequipa",
     "titulo": "Arequipa",
+    "plantilla": "itinerario",
     "bloques": [
+      {"tipo":"DESTACADA","titulo":"Cañón del Colca · Charles Gadbois · CC BY 3.0 · Imagen reescalada y recortada en pantalla","texto":"Pasea por la ciudad de sillar y reserva un día para recorrer el cañón del Colca.","estilo":"portada","imagenes":[{"url":"/_cms-assets/colca.webp","alternativo":"Laderas del cañón del Colca, Arequipa"}]},
       {"tipo":"ENCABEZADO","titulo":"Sillar, picanterías y paisajes del Colca","texto":"Dedica la primera parte del viaje a la ciudad y reserva tiempo para salir al valle.","estilo":"izquierda"},
-      {"tipo":"TEXTO","titulo":"Una ruta de tres días","estilo":"lista","texto":"Día 1 · Paseo por el centro histórico y el barrio de San Lázaro.\nDía 2 · Almuerzo en una picantería y tiempo para recorrer la ciudad.\nDía 3 · Salida al valle del Colca para disfrutar del paisaje.","url":"https://www.peru.travel/es/atractivos/centro-historico-de-arequipa"},
+      {"tipo":"TEXTO","titulo":"Una ruta de tres días","estilo":"pasos","texto":"Paseo por el centro histórico y el barrio de San Lázaro.\nAlmuerzo en una picantería y tiempo para recorrer la ciudad.\nSalida al valle del Colca para disfrutar del paisaje.","url":"https://www.peru.travel/es/atractivos/centro-historico-de-arequipa"},
+      {"tipo":"TEXTO","titulo":"Crédito de la fotografía","estilo":"parrafos","texto":"Cañón del Colca · Charles Gadbois · CC BY 3.0 · Imagen reescalada y recortada en pantalla. Licencia CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."},
       {"tipo":"BOTON","titulo":"Ver todos los destinos","url":"/home","estilo":"secundario"}
     ]
   },
   {
     "ruta": "/tarapoto",
     "titulo": "Tarapoto",
+    "plantilla": "itinerario",
     "bloques": [
+      {"tipo":"DESTACADA","titulo":"Ahuashiyacu · EdsonFuentesMera · CC BY-SA 4.0 · Imagen reescalada y recortada en pantalla","texto":"Combina el mercado y los paseos por la ciudad con una catarata en la selva y un día en Sauce.","estilo":"portada","imagenes":[{"url":"/_cms-assets/ahuashiyacu.webp","alternativo":"Catarata de Ahuashiyacu entre la vegetación de San Martín"}]},
       {"tipo":"ENCABEZADO","titulo":"Un recorrido por la selva de San Martín","texto":"Combina las salidas a la naturaleza con un paseo por la ciudad.","estilo":"izquierda"},
-      {"tipo":"TEXTO","titulo":"Una ruta de tres días","estilo":"lista","texto":"Día 1 · Paseo por la Plaza de Armas y visita al centro artesanal.\nDía 2 · Excursión a la catarata de Ahuashiyacu.\nDía 3 · Salida a Sauce y tiempo junto a la Laguna Azul.","url":"https://www.peru.travel/es/destinos/san-martin"},
+      {"tipo":"TEXTO","titulo":"Una ruta de tres días","estilo":"pasos","texto":"Paseo por la Plaza de Armas y visita al centro artesanal.\nExcursión a la catarata de Ahuashiyacu.\nSalida a Sauce y tiempo junto a la Laguna Azul.","url":"https://www.peru.travel/es/destinos/san-martin"},
+      {"tipo":"TEXTO","titulo":"Crédito de la fotografía","estilo":"parrafos","texto":"Ahuashiyacu · EdsonFuentesMera · CC BY-SA 4.0 · Imagen reescalada y recortada en pantalla. Licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)."},
       {"tipo":"BOTON","titulo":"Ver todos los destinos","url":"/home","estilo":"secundario"}
     ]
   }

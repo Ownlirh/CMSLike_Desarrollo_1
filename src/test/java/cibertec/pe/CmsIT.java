@@ -276,10 +276,14 @@ class CmsIT {
         mvc.perform(get("/")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("Rutas del Perú")));
         mvc.perform(get("/home")).andExpect(status().isOk())
-                .andExpect(content().string(containsString("Explorar Tarapoto")));
+                .andExpect(content().string(containsString("class=\"portada-pagina\"")))
+                .andExpect(content().string(containsString("class=\"tarjeta-imagen\"")))
+                .andExpect(content().string(containsString("href=\"/tarapoto\">Explorar Tarapoto</a>")));
         for (String ruta : List.of("/cusco", "/arequipa", "/tarapoto")) {
             mvc.perform(get(ruta)).andExpect(status().isOk())
-                    .andExpect(content().string(containsString("Una ruta de tres días")));
+                    .andExpect(content().string(containsString("Una ruta de tres días")))
+                    .andExpect(content().string(containsString("class=\"portada-pagina\"")))
+                    .andExpect(content().string(containsString("class=\"pasos\"")));
         }
         mvc.perform(get("/cusco")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("contenido guia")))
@@ -290,10 +294,13 @@ class CmsIT {
             mvc.perform(get("/cusco")).andExpect(content().string(containsString(
                     "href=\"" + ruta + "\">Ver tarifa y detalles</a>")));
             mvc.perform(get(ruta)).andExpect(status().isOk())
+                    .andExpect(content().string(containsString("contenido itinerario")))
                     .andExpect(content().string(containsString("Tarifa de demostración")))
                     .andExpect(content().string(containsString("href=\"/cusco\">Volver a los tours de Cusco</a>")));
         }
         mvc.perform(get("/_cms-assets/machu-picchu.jpg")).andExpect(status().isOk());
+        mvc.perform(get("/_cms-assets/colca.webp")).andExpect(status().isOk());
+        mvc.perform(get("/_cms-assets/ahuashiyacu.webp")).andExpect(status().isOk());
 
         Revision cusco = paginas.buscarPublicada("/cusco");
         assertEquals(6, paginas.listarPaginas(creador, null).size());

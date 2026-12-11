@@ -27,10 +27,12 @@
                         <select name="plantilla">
                             <option value="normal" th:selected="${plantilla == 'normal'}">Normal</option>
                             <option value="amplia" th:selected="${plantilla == 'amplia'}">Amplia</option>
-                            <option value="guia" th:selected="${plantilla == 'guia'}">Guía</option>
+                            <option value="guia" th:selected="${plantilla == 'guia'}">Guía con tarjetas</option>
+                            <option value="itinerario" th:selected="${plantilla == 'itinerario'}">Itinerario</option>
                         </select>
                     </label>
                 </div>
+                <p class="ayuda-editor">Para mostrar el título sobre una foto, elige Portada en la primera imagen destacada. Agrega un título a las imágenes de una fila para crear tarjetas.</p>
                 <div class="acciones">
                     <h2>Composición</h2>
                     <button type="button" class="secundario" id="previsualizar" disabled>Vista previa</button>

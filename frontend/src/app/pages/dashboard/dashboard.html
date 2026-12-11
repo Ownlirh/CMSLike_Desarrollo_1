@@ -1,104 +1,74 @@
-<app-navbar></app-navbar>
+@if (sesion(); as actor) {
+  <app-navbar [sesion]="actor" />
+}
 
 <main class="contenedor">
-
   <header class="acciones">
     <div>
       <h1>Páginas</h1>
-      <p>Panel administrativo CMS</p>
+      @if (sesion(); as actor) {
+        <p>{{ actor.nombre }} · {{ actor.rol }}</p>
+      }
     </div>
-
-    <button class="boton" disabled>
-      Nueva página
-    </button>
+    @if (sesion()?.puedeCrear) {
+      <a class="boton" [href]="panel + '/paginas/nueva'">Nueva página</a>
+    }
   </header>
 
-  <section class="tarjeta">
-    <div class="acciones-inline">
-
-      <input
-        type="text"
-        [(ngModel)]="buscar"
-        (keyup.enter)="cargarPaginas()"
-        placeholder="Buscar por ruta o título..."
-      >
-
-      <button class="boton"
-              (click)="cargarPaginas()">
-        Buscar
-      </button>
-
-      <button class="boton secundario"
-              (click)="limpiar()">
-        Limpiar
-      </button>
-
-    </div>
-  </section>
-
-  @if (cargando()) {
-  <p>Cargando páginas...</p>
-  }
-
   @if (error()) {
-  <p>{{ error() }}</p>
+    <p role="alert">{{ error() }}
+      @if (sesionExpirada()) {
+        <a href="/admin/ingresar">Iniciar sesión</a>
+      }
+    </p>
+  }
+  @if (mensaje()) {
+    <p role="status">{{ mensaje() }}</p>
+  }
+  @if (cargando()) {
+    <p role="status">Cargando páginas…</p>
   }
 
-  <section class="tarjeta">
+  @if (sesion()) {
+    <section class="tarjeta">
+      <form class="acciones-inline" (ngSubmit)="cargarPaginas()">
+        <input type="search" name="buscar" [(ngModel)]="buscar"
+               aria-label="Buscar por ruta o título" placeholder="Buscar por ruta o título">
+        <button class="boton">Buscar</button>
+        <button type="button" class="boton secundario" (click)="limpiar()">Limpiar</button>
+      </form>
+    </section>
 
-    <table>
-      <thead>
-      <tr>
-        <th>Ruta</th>
-        <th>Título</th>
-        <th>Publicación</th>
-        <th>Acciones</th>
-      </tr>
-      </thead>
-
-      <tbody>
-
-      @for (pagina of paginas(); track pagina.id) {
-
-      <tr>
-        <td>{{ pagina.ruta }}</td>
-
-        <td>{{ pagina.titulo }}</td>
-
-        <td>
-          @if (pagina.archivada) {
-          Archivada
-          } @else if (pagina.publicadaId) {
-          Publicada
-          } @else {
-          Sin publicar
+    @if (!cargando() && (paginas().length || !error())) {
+      <section class="tarjeta">
+        <table>
+          <thead>
+          <tr><th>Ruta</th><th>Título</th><th>Publicación</th><th>Acciones</th></tr>
+          </thead>
+          <tbody>
+          @for (pagina of paginas(); track pagina.id) {
+            <tr>
+              <td>{{ pagina.ruta }}</td>
+              <td>{{ pagina.titulo }}</td>
+              <td>{{ pagina.archivada ? 'Archivada' : pagina.publicadaId ? 'Publicada' : 'Sin publicar' }}</td>
+              <td class="acciones-inline">
+                @if (!pagina.archivada) {
+                  <a class="boton secundario" [href]="panel + '/paginas/' + pagina.id + '/editar'">Editar</a>
+                  <a class="boton secundario" [href]="panel + '/paginas/' + pagina.id">Historial</a>
+                }
+                @if (sesion()?.puedeRevisar) {
+                  <button type="button" class="boton secundario" [disabled]="guardando()" (click)="cambiarArchivo(pagina)">
+                    {{ pagina.archivada ? 'Desarchivar' : 'Archivar' }}
+                  </button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="4">No hay páginas para mostrar.</td></tr>
           }
-        </td>
-
-        <td>
-          <button class="boton" disabled>
-            Editar
-          </button>
-
-          <button class="boton secundario" disabled>
-            Historial
-          </button>
-        </td>
-      </tr>
-
-      } @empty {
-
-      <tr>
-        <td colspan="4">
-          No hay páginas para mostrar.
-        </td>
-      </tr>
-
-      }
-
-      </tbody>
-    </table>
-
-  </section>
-
+          </tbody>
+        </table>
+      </section>
+    }
+  }
 </main>

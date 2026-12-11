@@ -1,6 +1,6 @@
 # CMSLike Desarrollo 1
 
-Aplicación Spring Boot MVC con Thymeleaf y PostgreSQL. El sitio público y el panel usan el mismo servidor. El código sigue la estructura `cibertec.pe` con paquetes `controller`, `model`, `repository` y `service`.
+Aplicación Spring Boot con PostgreSQL. El listado administrativo usa Angular y comparte servidor y sesión con el sitio público, el editor y las pantallas Thymeleaf del CMS. El código sigue la estructura `cibertec.pe` con paquetes `controller`, `model`, `repository` y `service`.
 
 ## Demo de la agencia turística
 
@@ -27,6 +27,12 @@ docker compose up --build -d
 ```
 
 El sitio está en `http://localhost:8080/`. Inicia sesión en `http://localhost:8080/admin/DashBoardAdminCMSPanel`. Las credenciales de arranque solo crean el primer usuario en una base de datos nueva. Conserva las contraseñas en variables de entorno y activa `CMS_COOKIE_SEGURA=true` al servir la aplicación por HTTPS.
+
+## Panel Angular
+
+Docker compila Angular con Node.js 24 y empaqueta los recursos en la aplicación Java. Inicia sesión en `/admin/DashBoardAdminCMSPanel` para consultar, buscar, archivar y desarchivar según el rol. Los enlaces de edición, historial, revisión y configuración abren las pantallas del CMS en la misma sesión.
+
+Angular obtiene la sesión y el listado de `/admin/api/sesion` y `/admin/api/paginas`. Usa el token CSRF de Spring para cambiar el estado de archivo. Al ejecutar solo Maven, sin empaquetar Angular, el panel carga su vista Thymeleaf.
 
 ## Flujo editorial
 

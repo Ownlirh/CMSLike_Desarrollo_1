@@ -36,6 +36,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest(properties = {
@@ -71,6 +72,42 @@ class CmsIT {
     void preparar() {
         mvc = MockMvcBuilders.webAppContextSetup(contexto).apply(springSecurity()).build();
         manager = usuarios.buscarUsuario("manager");
+    }
+
+    @Test
+    void protegeApiAngularYArchivaConCsrf() throws Exception {
+        String api = "/admin/api";
+        mvc.perform(get(api + "/paginas")).andExpect(status().isUnauthorized());
+        Usuario creador = usuarios.registrarUsuario(manager, "creador-api-angular", CLAVE, Rol.CONTENT_CREATOR);
+        Revision borrador = paginas.crearPagina(manager, "/prueba-api-angular", "Angular API", "normal", "[]");
+        Long id = borrador.getPaginaId();
+        permisos.cambiarEdicion(manager, creador.getId(), id, true);
+
+        mvc.perform(get(api + "/sesion").session(autenticar(creador.getNombre(), CLAVE)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.puedeRevisar").value(false))
+                .andExpect(jsonPath("$.tokenCsrf").isNotEmpty());
+        mvc.perform(get(api + "/paginas").param("buscar", "Angular API").with(user(creador.getNombre())))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[0].ruta").value("/prueba-api-angular"));
+        String url = api + "/paginas/" + id + "/archivo";
+        mvc.perform(put(url).contentType("application/json").content("{\"archivada\":true}"))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(post("/admin/salir").param("_csrf", "sesion-expirada"))
+                .andExpect(redirectedUrl("/admin/ingresar"));
+        mvc.perform(put(url).with(user("manager")).with(csrf()).contentType("application/json").content("{"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.mensaje").isNotEmpty());
+        mvc.perform(put(api + "/paginas/no-valido/archivo").with(user("manager")).with(csrf())
+                .contentType("application/json").content("{\"archivada\":true}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(put(url).with(user(creador.getNombre())).with(csrf()).contentType("application/json")
+                .content("{\"archivada\":true}")).andExpect(status().isForbidden());
+        mvc.perform(put(url).with(user("manager")).contentType("application/json")
+                .content("{\"archivada\":true}")).andExpect(status().isForbidden());
+        mvc.perform(put(url).with(user("manager")).with(csrf()).contentType("application/json")
+                .content("{\"archivada\":true}")).andExpect(status().isNoContent());
+        mvc.perform(get(api + "/paginas").param("buscar", "/prueba-api-angular").with(user("manager")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[0].archivada").value(true));
+        mvc.perform(put(url).with(user("manager")).with(csrf()).contentType("application/json")
+                .content("{\"archivada\":false}")).andExpect(status().isNoContent());
     }
 
     @Test

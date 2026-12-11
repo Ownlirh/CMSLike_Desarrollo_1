@@ -48,11 +48,11 @@ public class SitioController {
         return "publica";
     }
 
-    @GetMapping("/{ruta:^(?!admin$|css$|js$|error$|actuator$)[a-z0-9-]+(?:\\/[a-z0-9-]+)*}")
-    public String mostrarPublicada(@PathVariable String ruta, Model modelo, Authentication authentication) {
+    @GetMapping("/{primero:(?!admin$|css$|js$|error$|actuator$)[a-z0-9-]+}/{*resto}")
+    public String mostrarPublicada(@PathVariable String primero, @PathVariable String resto, Model modelo,
+                                 Authentication authentication) {
         modelo.addAttribute("autenticado", estaAutenticado(authentication));
-        String rutaNormalizada = ruta.startsWith("/") ? ruta : "/" + ruta;
-        return prepararPagina(paginas.buscarPublicada(rutaNormalizada), modelo);
+        return prepararPagina(paginas.buscarPublicada("/" + primero + resto), modelo);
     }
 
     @GetMapping(SeguridadConfig.PANEL + "/revisiones/{id}/preview")

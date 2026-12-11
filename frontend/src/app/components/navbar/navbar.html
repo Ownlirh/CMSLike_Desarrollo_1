@@ -1,16 +1,18 @@
-<nav class="barra">
-  <a class="marca" routerLink="/admin">CMS</a>
-
-  <a routerLink="/admin">Páginas</a>
-  <a routerLink="/admin/revisiones">Revisiones</a>
-  <a routerLink="/admin/permisos">Permisos</a>
-  <a routerLink="/admin/auditoria">Auditoría</a>
-  <a routerLink="/admin/usuarios">Usuarios</a>
-  <a routerLink="/admin/configuracion">Apariencia</a>
-
-  <a class="espacio" routerLink="/">Ver sitio</a>
-
-  <button class="boton secundario" disabled>
-    Cerrar sesión
-  </button>
+<nav class="barra" aria-label="Panel de administración">
+  <a class="marca" [href]="panel">CMS</a>
+  <a [href]="panel" aria-current="page">Páginas</a>
+  @if (sesion().puedeRevisar) {
+    <a [href]="panel + '/revisiones'">Revisiones</a>
+    <a [href]="panel + '/permisos'">Permisos</a>
+    <a [href]="panel + '/auditoria'">Auditoría</a>
+  }
+  @if (sesion().esManager) {
+    <a [href]="panel + '/usuarios'">Usuarios</a>
+    <a [href]="panel + '/configuracion'">Apariencia</a>
+  }
+  <a class="espacio" href="/">Ver sitio</a>
+  <form method="post" action="/admin/salir" ngNoForm>
+    <input type="hidden" [name]="sesion().parametroCsrf" [value]="sesion().tokenCsrf">
+    <button class="boton secundario">Cerrar sesión</button>
+  </form>
 </nav>

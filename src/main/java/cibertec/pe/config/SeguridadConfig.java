@@ -5,6 +5,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -22,6 +24,7 @@ public class SeguridadConfig {
 
     @Bean
     SecurityFilterChain configurarSeguridad(HttpSecurity http, IUsuarioRepository usuarios) {
+        var api = PathPatternRequestMatcher.withDefaults().matcher("/admin/api/**");
         http.headers(cabeceras -> cabeceras
                         .contentSecurityPolicy(politica -> politica.policyDirectives(
                                 "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
@@ -31,6 +34,13 @@ public class SeguridadConfig {
                         .requestMatchers("/admin/ingresar", "/admin/registro", "/error").permitAll()
                         .requestMatchers("/admin/**", "/admin").authenticated()
                         .anyRequest().permitAll())
+                .exceptionHandling(errores -> errores.authenticationEntryPoint((solicitud, respuesta, causa) -> {
+                    if (api.matches(solicitud)) {
+                        respuesta.setStatus(HttpStatus.UNAUTHORIZED.value());
+                    } else {
+                        respuesta.sendRedirect(solicitud.getContextPath() + "/admin/ingresar");
+                    }
+                }))
                 .formLogin(formulario -> formulario
                         .loginPage("/admin/ingresar")
                         .successHandler(exitoIngreso()))

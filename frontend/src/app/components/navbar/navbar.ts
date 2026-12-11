@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, input } from '@angular/core';
+import { PANEL, Sesion } from '../../models/sesion';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink],
   templateUrl: './navbar.html',
-  styleUrl: './navbar.css'
 })
 export class Navbar {
+  readonly panel = PANEL;
+  readonly sesion = input.required<Sesion>();
 }

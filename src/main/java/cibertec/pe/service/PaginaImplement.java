@@ -14,6 +14,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -47,22 +48,21 @@ public class PaginaImplement implements IPaginaService {
 
     @Override
     public List<Pagina> listarPaginas(Usuario actor, String filtro) {
-        List<Pagina> lista = actor.getRol().puedeRevisar()
-                ? paginas.findAllByOrderByRutaAsc()
-                : paginas.findByArchivadaFalseOrderByRutaAsc();
-        List<Pagina> visibles = actor.getRol().puedeRevisar()
-                ? lista
-                : lista.stream().filter(p -> permisos.paginasAsignadas(actor).contains(p.getId())).toList();
+        List<Pagina> visibles;
+        if (actor.getRol().puedeRevisar()) {
+            visibles = paginas.findAllByOrderByRutaAsc();
+        } else {
+            Set<Long> asignadas = permisos.paginasAsignadas(actor);
+            visibles = paginas.findByArchivadaFalseOrderByRutaAsc().stream()
+                    .filter(pagina -> asignadas.contains(pagina.getId())).toList();
+        }
 
         if (filtro == null || filtro.isBlank()) {
             return visibles;
         }
-        String termino = filtro.trim().toLowerCase();
-        return visibles.stream().filter(p -> {
-            boolean coincideRuta = p.getRuta().toLowerCase().contains(termino);
-            String tituloActual = obtenerTituloReferencia(p).toLowerCase();
-            return coincideRuta || tituloActual.contains(termino);
-        }).toList();
+        String termino = filtro.strip().toLowerCase(Locale.ROOT);
+        return visibles.stream().filter(pagina -> pagina.getRuta().toLowerCase(Locale.ROOT).contains(termino)
+                || obtenerTituloReferencia(pagina).toLowerCase(Locale.ROOT).contains(termino)).toList();
     }
 
     @Override
@@ -266,19 +266,23 @@ public class PaginaImplement implements IPaginaService {
     @Override
     @Transactional
     public void archivarPagina(Usuario actor, Long id) {
-        permisos.exigirRevisor(actor);
-        Pagina pagina = bloquearPagina(id);
-        pagina.setArchivada(true);
-        auditoria.registrar(actor, pagina.getId(), null, "ARCHIVAR_PAGINA", pagina.getRuta());
+        cambiarArchivo(actor, id, true);
     }
 
     @Override
     @Transactional
     public void desarchivarPagina(Usuario actor, Long id) {
+        cambiarArchivo(actor, id, false);
+    }
+
+    private void cambiarArchivo(Usuario actor, Long id, boolean archivada) {
         permisos.exigirRevisor(actor);
         Pagina pagina = paginas.bloquearPagina(id).orElseThrow(this::noEncontrado);
-        pagina.setArchivada(false);
-        auditoria.registrar(actor, pagina.getId(), null, "DESARCHIVAR_PAGINA", pagina.getRuta());
+        if (pagina.isArchivada() == archivada) {
+            return;
+        }
+        pagina.setArchivada(archivada);
+        auditoria.registrar(actor, id, null, archivada ? "ARCHIVAR_PAGINA" : "DESARCHIVAR_PAGINA", pagina.getRuta());
     }
 
     private Revision buscarRevision(Long id) {

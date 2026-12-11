@@ -54,7 +54,8 @@ public class DemoImplement {
             if (rutas.findByRuta(destino.ruta()).isPresent()) {
                 continue;
             }
-            var revision = paginas.crearPagina(manager, destino.ruta(), destino.titulo(), "normal",
+            String plantilla = destino.plantilla() == null ? "normal" : destino.plantilla();
+            var revision = paginas.crearPagina(manager, destino.ruta(), destino.titulo(), plantilla,
                     json.writeValueAsString(destino.bloques()));
             paginas.enviarRevision(manager, revision.getId());
             paginas.aprobarRevision(manager, revision.getId());
@@ -74,6 +75,6 @@ public class DemoImplement {
         }
     }
 
-    private record Destino(String ruta, String titulo, List<Bloque> bloques) {
+    private record Destino(String ruta, String titulo, String plantilla, List<Bloque> bloques) {
     }
 }

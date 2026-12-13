@@ -1,0 +1,24 @@
+MANUAL DE USUARIO - PANEL EDITORIAL Y PORTAL PÚBLICO
+
+El acceso al panel se realiza en /admin/ingresar con usuario y contraseña. El sistema maneja tres roles: Manager, Content Creator Manager y Content Creator.
+
+1. Flujo para Content Creator (redactor)
+- Al ingresar, ve en "Páginas" únicamente las rutas que tiene asignadas (por ejemplo /cusco, /arequipa y /tarapoto en la demo). Puede filtrar por ruta o título.
+- Para proponer cambios: entra a "Editar" o al "Historial" de la página y crea un nuevo borrador.
+- Composición por bloques: puede agregar hasta 40 bloques de tipo Encabezado, Imagen destacada, Fila de imágenes, Texto o Botón, reordenarlos (Subir/Bajar), duplicarlos o quitarlos, y elegir plantilla (normal o amplia). Las URLs externas deben usar https:// o rutas internas que empiecen con /.
+- Vista previa: el botón "Vista previa" muestra cómo quedará la página y permite alternar entre escritorio y simulación móvil antes de guardar.
+- Envío a revisión: al guardar el borrador queda en estado BORRADOR. Desde el historial de la página, al pulsar "Enviar a revisión" pasa a EN_REVISION. Mientras no se apruebe, el sitio público sigue mostrando la versión publicada anterior.
+- Creación de páginas: si tiene permisos sobre un prefijo (por ejemplo /noticias), puede crear páginas nuevas bajo rutas válidas dentro de ese prefijo.
+
+2. Flujo para Content Creator Manager (revisor editorial)
+- Tiene acceso a "Páginas", "Revisiones", "Permisos" y "Auditoría" (además de poder editar y archivar páginas).
+- Revisión de propuestas: en "Revisiones" ve las revisiones en estado EN_REVISION. Puede abrir el historial o la "Vista previa" (con simulación móvil).
+  * Si el contenido está listo: pulsa "Aprobar y publicar". La revisión pasa a APROBADA, se convierte en la versión visible en la web pública y se registran los eventos en auditoría.
+  * Si requiere ajustes: escribe una "Observación" (hasta 500 caracteres) y pulsa "Devolver". La revisión pasa a DEVUELTA con el comentario visible para el redactor.
+- Permisos: en "Permisos", selecciona un Content Creator para conceder o revocar edición por página o creación por prefijo de ruta.
+- Auditoría: en "Auditoría" puede filtrar eventos por acción, fecha desde y fecha hasta para revisar quién ejecutó cada operación.
+
+3. Flujo para Manager (administrador)
+- Cuenta con todos los permisos editoriales y de revisión anteriores, más "Usuarios" y "Apariencia".
+- Usuarios: puede registrar usuarios nuevos (contraseña de 12 a 72 caracteres) y editar rol, estado (Activo/Inactivo) o contraseña de cuentas existentes. Si cambia el rol, el estado o la clave de un usuario, su sesión activa se invalida automáticamente.
+- Apariencia: en "Apariencia" puede modificar el nombre del sitio, la URL del logo y el color principal en formato hexadecimal (#RRGGBB).

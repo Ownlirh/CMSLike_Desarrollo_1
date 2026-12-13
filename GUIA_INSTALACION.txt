@@ -1,0 +1,46 @@
+GUÍA DE INSTALACIÓN Y EJECUCIÓN - CMSLIKE (RUTAS DEL PERÚ)
+
+1. Requisitos previos
+- JDK 21 instalado y configurado en el PATH.
+- Apache Maven (o el wrapper ./mvnw / mvnw.cmd incluido en el proyecto).
+- PostgreSQL 15+ o Docker Desktop (si se desea levantar la base de datos y servicios en contenedor).
+- Git para clonar el repositorio.
+
+2. Obtener el código
+Clonar el repositorio desde GitHub y entrar a la carpeta del proyecto:
+  git clone <URL_DEL_REPOSITORIO>
+  cd <CARPETA_DEL_PROYECTO>
+
+3. Configuración de base de datos y variables de entorno
+Por defecto, application.yml lee las siguientes variables:
+- DB_URL (por defecto: jdbc:postgresql://localhost:5432/cms)
+- DB_USER (por defecto: cms)
+- DB_PASSWORD (por defecto: DiegoGantu)
+- CMS_MANAGER_USUARIO (usuario inicial con rol MANAGER)
+- CMS_MANAGER_CLAVE (contraseña inicial del MANAGER, mínimo 12 caracteres y hasta 72 bytes)
+- CMS_DEMO_ACTIVA (true para sembrar datos de demostración, false por defecto)
+- CMS_DEMO_REVISOR_CLAVE (clave para revisor-demo, mínimo 12 caracteres)
+- CMS_DEMO_CREADOR_CLAVE (clave para creador-demo, mínimo 12 caracteres)
+- CMS_COOKIE_SEGURA (true si se sirve sobre HTTPS en producción, false en local)
+
+Nota: Flyway está configurado con los esquemas public y audit y ddl-auto en validate, por lo que los scripts SQL de migración deben aplicarse antes o al iniciar contra PostgreSQL.
+
+4. Ejecución en modo demostración
+a) Con Docker Compose y script iniciar-demo.sh:
+   Configurar las variables de entorno requeridas (usuario y claves de al menos 12 caracteres) y ejecutar el script iniciar-demo.sh o docker compose up --build.
+   Con CMS_DEMO_ACTIVA=true se crea la configuración inicial ("Rutas del Perú"), las cuentas revisor-demo y creador-demo, y las páginas /home, /cusco, /arequipa y /tarapoto.
+
+b) Ejecución local con Maven:
+   Asegurar que la base de datos exista y tenga los esquemas public y audit creados.
+   Definir las variables de entorno de conexión y del manager/demo, luego ejecutar:
+   ./mvnw spring-boot:run   (en Windows: mvnw.cmd spring-boot:run)
+
+5. Pruebas automatizadas
+Para correr los tests configurados con H2:
+  ./mvnw test
+  ./mvnw verify
+
+6. Acceso inicial
+- Sitio público: http://localhost:8080/
+- Ingreso al panel: http://localhost:8080/admin/ingresar
+- Panel principal: http://localhost:8080/admin/DashBoardAdminCMSPanel

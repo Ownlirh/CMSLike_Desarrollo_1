@@ -6,6 +6,7 @@ import cibertec.pe.model.Usuario;
 import cibertec.pe.service.IPaginaService;
 import cibertec.pe.service.IPermisoService;
 import cibertec.pe.service.IUsuarioService;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -36,6 +37,9 @@ public class AdminController {
     public String listarPaginas(@ModelAttribute(value = "actor", binding = false) Usuario actor,
                                 @RequestParam(required = false) String buscar,
                                 Model modelo) {
+        if (new ClassPathResource("static/admin/angular/index.html").exists()) {
+            return "forward:/admin/angular/index.html";
+        }
         modelo.addAttribute("paginas", paginas.listarPaginas(actor, buscar));
         modelo.addAttribute("buscar", buscar == null ? "" : buscar);
         modelo.addAttribute("puedeCrear", permisos.puedeCrear(actor));

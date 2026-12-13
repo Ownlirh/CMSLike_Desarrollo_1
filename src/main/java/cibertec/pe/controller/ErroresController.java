@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @ControllerAdvice
 public class ErroresController {
@@ -52,6 +53,14 @@ public class ErroresController {
         }
         modelo.addAttribute("tituloError", estado != null ? estado.getReasonPhrase() : "Aviso del sistema");
         modelo.addAttribute("mensaje", detalle);
+        return "error";
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String mostrarRecursoNoEncontrado(Model modelo) {
+        modelo.addAttribute("tituloError", "Página no encontrada");
+        modelo.addAttribute("mensaje", "El recurso solicitado no está disponible.");
         return "error";
     }
 

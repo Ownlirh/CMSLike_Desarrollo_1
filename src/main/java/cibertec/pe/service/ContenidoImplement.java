@@ -14,7 +14,7 @@ import java.util.Set;
 public class ContenidoImplement {
     private final ObjectMapper json;
     private static final TypeReference<List<Bloque>> TIPO_BLOQUES = new TypeReference<>() {};
-    private static final Set<String> PLANTILLAS = Set.of("normal", "amplia");
+    private static final Set<String> PLANTILLAS = Set.of("normal", "amplia", "guia", "itinerario");
 
     public ContenidoImplement(ObjectMapper json) {
         this.json = json;
@@ -80,11 +80,11 @@ public class ContenidoImplement {
             case TEXTO -> presente(bloque.texto()) && cantidad == 0;
             case BOTON -> presente(bloque.titulo()) && enlaceValido(bloque.url()) && cantidad == 0
                     && Set.of("principal", "secundario").contains(estilo(bloque));
-            case DESTACADA -> cantidad == 1 && Set.of("baja", "media", "alta").contains(estilo(bloque));
+            case DESTACADA -> cantidad == 1 && Set.of("baja", "media", "alta", "portada").contains(estilo(bloque));
             case FILA_IMAGENES -> cantidad >= 1 && cantidad <= 4;
         };
         if (!valido || imagenes.stream().anyMatch(imagen -> imagen == null || !enlaceValido(imagen.url())
-                || !presente(imagen.alternativo()) || largo(imagen.alternativo()) > 160
+                || !presente(imagen.alternativo()) || largo(imagen.alternativo()) > 160 || largo(imagen.titulo()) > 160
                 || presente(imagen.enlace()) && !enlaceValido(imagen.enlace()))) {
             throw new IllegalArgumentException("Completa los campos requeridos y usa enlaces HTTPS o rutas internas.");
         }

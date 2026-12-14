@@ -3,7 +3,9 @@
 <head th:replace="~{comun :: cabecera('Usuarios')}"></head>
 <body><nav th:replace="~{comun :: navegacion}"></nav>
 <main class="contenedor">
-    <h1>Usuarios</h1><p th:replace="~{comun :: mensaje}"></p>
+    <h1>Usuarios</h1>
+    <p th:replace="~{comun :: mensaje}"></p>
+    <p th:if="${error}" class="alerta error" th:text="${error}"></p>
     <section class="tarjeta">
         <h2>Nuevo usuario</h2>
         <form method="post" th:action="@{/admin/DashBoardAdminCMSPanel/usuarios}">
@@ -31,7 +33,16 @@
                             <option value="false" th:selected="${!usuario.activo}">Inactivo</option>
                         </select></label>
                         <label>Nueva contraseña <input type="password" name="clave" minlength="12" autocomplete="new-password"></label>
-                        <button class="boton">Actualizar</button>
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;">
+                            <button type="submit" class="boton">Actualizar</button>
+                            <button type="submit"
+                                    class="boton secundario"
+                                    formmethod="post"
+                                    th:formaction="@{/admin/DashBoardAdminCMSPanel/usuarios/{id}/eliminar(id=${usuario.id})}"
+                                    onclick="return confirm('¿Eliminar permanentemente este usuario?');">
+                                Eliminar
+                            </button>
+                        </div>
                     </form>
                 </details></td></tr></tbody></table>
     </section>

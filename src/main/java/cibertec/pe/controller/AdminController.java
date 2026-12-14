@@ -8,6 +8,7 @@ import cibertec.pe.service.IPermisoService;
 import cibertec.pe.service.IUsuarioService;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.data.domain.Page;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -30,14 +31,22 @@ public class AdminController {
 
     @ModelAttribute("actor")
     public Usuario identificarUsuario(Principal principal) {
+        if (principal == null) {
+            return null;
+        }
         return usuarios.buscarUsuario(principal.getName());
     }
 
     @GetMapping
     public String listarPaginas(@ModelAttribute(value = "actor", binding = false) Usuario actor,
                                 @RequestParam(required = false) String buscar,
+                                @RequestParam(required = false) String vista,
                                 Model modelo) {
-        if (new ClassPathResource("static/admin/angular/index.html").exists()) {
+        if (actor == null) {
+            throw new AccessDeniedException("Sesión no válida.");
+        }
+        boolean forzarThymeleaf = "thymeleaf".equalsIgnoreCase(vista);
+        if (!forzarThymeleaf && new ClassPathResource("static/admin/angular/index.html").exists()) {
             return "forward:/admin/angular/index.html";
         }
         modelo.addAttribute("paginas", paginas.listarPaginas(actor, buscar));
@@ -68,7 +77,7 @@ public class AdminController {
     @GetMapping("/paginas/nueva")
     public String formNuevaPagina(@ModelAttribute(value = "actor", binding = false) Usuario actor, Model modelo) {
         if (!permisos.puedeCrear(actor)) {
-            throw new org.springframework.security.access.AccessDeniedException("No tienes permiso para crear páginas");
+            throw new AccessDeniedException("No tienes permiso para crear páginas");
         }
         cargarEditor(modelo, null, "", "normal", "[]");
         return "editor";

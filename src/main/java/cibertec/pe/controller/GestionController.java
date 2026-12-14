@@ -5,6 +5,7 @@ import cibertec.pe.model.Rol;
 import cibertec.pe.model.Usuario;
 import cibertec.pe.service.*;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -37,6 +38,9 @@ public class GestionController {
 
     @ModelAttribute("actor")
     public Usuario identificarUsuario(Principal principal) {
+        if (principal == null) {
+            return null;
+        }
         return usuarios.buscarUsuario(principal.getName());
     }
 
@@ -63,6 +67,19 @@ public class GestionController {
                                     RedirectAttributes redireccion) {
         usuarios.actualizarUsuario(actor, id, rol, activo, clave);
         redireccion.addFlashAttribute("mensaje", "Usuario actualizado.");
+        return volver("/usuarios");
+    }
+
+    @PostMapping("/usuarios/{id}/eliminar")
+    public String eliminarUsuario(@ModelAttribute(value = "actor", binding = false) Usuario actor,
+                                  @PathVariable Long id,
+                                  RedirectAttributes redireccion) {
+        try {
+            usuarios.eliminarUsuario(actor, id);
+            redireccion.addFlashAttribute("mensaje", "Usuario eliminado.");
+        } catch (IllegalArgumentException e) {
+            redireccion.addFlashAttribute("error", e.getMessage());
+        }
         return volver("/usuarios");
     }
 
@@ -107,6 +124,10 @@ public class GestionController {
                                    @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaDesde,
                                    @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaHasta,
                                    Model modelo) {
+        if (actor == null) {
+            throw new AccessDeniedException("Sesión no válida para consultar auditoría.");
+        }
+
         Instant desde = fechaDesde == null ? null : fechaDesde.atStartOfDay().toInstant(ZoneOffset.UTC);
         Instant hasta = fechaHasta == null ? null : fechaHasta.plusDays(1).atStartOfDay().minusNanos(1).toInstant(ZoneOffset.UTC);
 

@@ -1,5 +1,8 @@
 package cibertec.pe.model;
 
+import lombok.Getter;
+
+@Getter
 public enum Rol {
     MANAGER("Manager"),
     CONTENT_CREATOR_MANAGER("Content Creator Manager"),
@@ -9,10 +12,6 @@ public enum Rol {
 
     Rol(String etiqueta) {
         this.etiqueta = etiqueta;
-    }
-
-    public String getEtiqueta() {
-        return etiqueta;
     }
 
     public boolean puedeRevisar() {

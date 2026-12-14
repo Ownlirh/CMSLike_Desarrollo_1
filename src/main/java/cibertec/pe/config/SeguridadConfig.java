@@ -49,13 +49,20 @@ public class SeguridadConfig {
                         .requestMatchers("/admin/ingresar", "/admin/registro", "/error").permitAll()
                         .requestMatchers("/admin/**", "/admin").authenticated()
                         .anyRequest().permitAll())
-                .exceptionHandling(errores -> errores.authenticationEntryPoint(ingreso)
+                .exceptionHandling(errores -> errores
+                        .authenticationEntryPoint(ingreso)
                         .accessDeniedHandler((solicitud, respuesta, causa) -> {
                             var autenticacion = SecurityContextHolder.getContext().getAuthentication();
                             boolean anonimo = autenticacion == null || autenticacion instanceof AnonymousAuthenticationToken;
                             if (anonimo && (api.matches(solicitud) || salir.matches(solicitud))) {
                                 ingreso.commence(solicitud, respuesta, new InsufficientAuthenticationException(
                                         "La sesión ha terminado.", causa));
+                                return;
+                            }
+                            if (api.matches(solicitud)) {
+                                respuesta.setStatus(HttpStatus.FORBIDDEN.value());
+                                respuesta.setContentType("application/json;charset=UTF-8");
+                                respuesta.getWriter().write("{\"error\":\"Acceso no permitido\"}");
                                 return;
                             }
                             denegar.handle(solicitud, respuesta, causa);

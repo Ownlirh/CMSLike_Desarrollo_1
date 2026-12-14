@@ -21,9 +21,9 @@ server:
         secure: ${CMS_COOKIE_SEGURA:false}
 cms:
   manager:
-    usuario: ${CMS_MANAGER_USUARIO:}
-    clave: ${CMS_MANAGER_CLAVE:}
+    usuario: ${CMS_MANAGER_USUARIO:admin}
+    clave: ${CMS_MANAGER_CLAVE:Admin123456789}
   demo:
-    activa: ${CMS_DEMO_ACTIVA:false}
-    revisor-clave: ${CMS_DEMO_REVISOR_CLAVE:}
-    creador-clave: ${CMS_DEMO_CREADOR_CLAVE:}
+    activa: ${CMS_DEMO_ACTIVA:true}
+    revisor-clave: ${CMS_DEMO_REVISOR_CLAVE:Revisor123456789}
+    creador-clave: ${CMS_DEMO_CREADOR_CLAVE:Creador123456789}

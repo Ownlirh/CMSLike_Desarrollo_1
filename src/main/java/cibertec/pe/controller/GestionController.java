@@ -70,6 +70,19 @@ public class GestionController {
         return volver("/usuarios");
     }
 
+    @PostMapping("/usuarios/{id}/eliminar")
+    public String eliminarUsuario(@ModelAttribute(value = "actor", binding = false) Usuario actor,
+                                  @PathVariable Long id,
+                                  RedirectAttributes redireccion) {
+        try {
+            usuarios.eliminarUsuario(actor, id);
+            redireccion.addFlashAttribute("mensaje", "Usuario eliminado.");
+        } catch (IllegalArgumentException e) {
+            redireccion.addFlashAttribute("error", e.getMessage());
+        }
+        return volver("/usuarios");
+    }
+
     @GetMapping("/permisos")
     public String mostrarPermisos(@ModelAttribute(value = "actor", binding = false) Usuario actor,
                                   @RequestParam(required = false) Long creador, Model modelo) {

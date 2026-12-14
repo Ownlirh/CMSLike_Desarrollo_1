@@ -13,5 +13,6 @@ public interface IUsuarioService {
     Usuario registrarUsuario(Usuario actor, String nombre, String clave, Rol rol);
     Usuario registrarPublico(String nombre, String clave);
     void actualizarUsuario(Usuario actor, Long id, Rol rol, boolean activo, String clave);
+    void eliminarUsuario(Usuario actor, Long id);
     void iniciarManager(String nombre, String clave);
 }

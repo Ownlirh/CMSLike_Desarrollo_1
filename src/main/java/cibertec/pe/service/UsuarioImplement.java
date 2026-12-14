@@ -94,6 +94,39 @@ public class UsuarioImplement implements IUsuarioService {
 
     @Override
     @Transactional
+    public void eliminarUsuario(Usuario actor, Long id) {
+        configuraciones.bloquearConfiguracion();
+        Usuario gestor = buscarUsuario(actor.getNombre());
+        exigirManager(gestor);
+
+        Usuario objetivo = usuarios.bloquearUsuario(id)
+                .orElseThrow(() -> new IllegalArgumentException("Selecciona un usuario."));
+
+        if (objetivo.getId().equals(gestor.getId())) {
+            throw new IllegalArgumentException("No puedes eliminar tu propia cuenta.");
+        }
+
+        if (objetivo.getRol() == Rol.MANAGER) {
+            long totalManagers = usuarios.findAll().stream()
+                    .filter(u -> u.getRol() == Rol.MANAGER)
+                    .count();
+            if (totalManagers <= 1) {
+                throw new IllegalArgumentException("No puedes eliminar el último Manager del sistema.");
+            }
+        }
+
+        String nombreEliminado = objetivo.getNombre();
+        try {
+            usuarios.delete(objetivo);
+            usuarios.flush();
+            auditoria.registrar(gestor, null, null, "ELIMINAR_USUARIO", nombreEliminado);
+        } catch (DataIntegrityViolationException e) {
+            throw new IllegalArgumentException("No se puede eliminar el usuario porque tiene registros asociados.");
+        }
+    }
+
+    @Override
+    @Transactional
     public void iniciarManager(String nombre, String clave) {
         if (!nombre.isBlank() && !clave.isBlank() && usuarios.count() == 0) {
             guardarUsuario(nombre, clave, Rol.MANAGER);
